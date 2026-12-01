@@ -33,7 +33,7 @@ Run one `--limit 1 --update-existing` canary with the requested enhancements ena
 
 - the job progress has no relevant enhancement failure;
 - the expected account balance decreases consistently with the successful calls;
-- the Notion page is read back and contains the expected transcript, image interpretation, or summary for that media type;
+- the destination note/page is read back and contains the expected transcript, image interpretation, or summary for that media type;
 - only then may a user-authorized full-folder job start.
 
 A completed base-note write with enhancement errors is a failed enhancement acceptance, even when `created` or `updated` is nonzero and `failed` is zero.

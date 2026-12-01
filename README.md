@@ -1,81 +1,84 @@
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-# Savault Collection Sync Skill
+# 「收藏搭子」Skill (Savault)
 
-## Windows and Mac unified 0.1.6
+Tell your local AI Agent in one sentence to organize your Xiaohongshu or Bilibili collections into a **local Markdown folder** (default — no note-taking app required, readable by any Markdown tool) or **Notion**, then ask follow-up questions and jump straight back to the original post.
 
-[Download package and checksums](https://github.com/lin113311221/savault-skills/releases/tag/desktop-v0.1.6) · [Local folder guide](docs/local-folder.md)
+- **Primary Skill**: `savault` (`skills/savault/`)
+- **Backward-compatible alias**: `savault-notion` (`skills/savault-notion/`, generated from the same source)
+- **Pinned runtime**: Windows x64 & macOS 13+ (Apple Silicon / Intel) unified **`0.1.10-seat.20261103`** · [Official product & downloads](https://product.aiprice.store/savault/) · [Local folder guide](docs/local-folder.md)
 
-Each Windows or Mac package includes GUI and CLI, with local Markdown, Notion and Obsidian destinations. Local mode needs no note-taking app; grant your AI tool folder access after syncing. GUI and CLI profiles remain separate. Mac supports macOS 13+ on Apple silicon and Intel.
+## One-Sentence Delegation (Copy to Your AI Agent)
 
+Paste this into **Claude Code, Codex, Cursor, OpenClaw, or WorkBuddy** on a local Windows or macOS machine:
 
-Let AI call the local Savault CLI to organize your Xiaohongshu and Bilibili collections in a local Markdown folder, Notion or Obsidian on Windows or Mac. The Skill supports selecting collections, configuring destinations, starting and stopping syncs, and checking tasks.
+> Install the savault skill from lin113311221/savault-skills, list my Xiaohongshu collections, and let me pick one to organize into a local Markdown folder with original source links.
 
-The installed Skill name remains savault-notion for compatibility.
-
-## Use your saved knowledge with AI
-
-Sync is the first step. After granting a compatible AI tool access to the resulting Notion pages or local notes, you can ask Codex, WorkBuddy, or another Agent to apply your saved methods with source references.
-
-**This Skill manages collection sync jobs; it does not expose a Savault Q&A MCP or `ask`/`search` API.** Read synced Notion content through a separate authorized connector such as official Notion MCP. Savault's built-in Ask Your Collections is currently an Obsidian plugin feature.
-
-Read the [AI knowledge workflow and connection guide](docs/ai-knowledge-workflow.md), or start from the compact [Agent documentation index](llms.txt). Notes do not automatically become installed Skills or train the model. Windows and Mac are pinned to unified 0.1.6. Check the installed schema before using destination-specific commands.
+What happens next:
+1. Your Agent installs the Skill and checks/installs the pinned local Savault runtime (official CN mirror first, GitHub Release fallback, strict SHA-256 verification).
+2. On the **first login** for a platform, a local desktop window opens so **you** scan the QR code yourself.
+3. Your Agent exports the selected posts (text + relative local images), reads the `.md` files directly, groups and deduplicates them, and answers follow-up questions with original source links.
 
 ## Install the Skill
 
 ```sh
+# Recommended primary name
+npx skills add lin113311221/savault-skills --skill savault
+
+# Backward-compatible alias (identical runtime & workflow)
 npx skills add lin113311221/savault-skills --skill savault-notion
 ```
 
-You can also download this repository and place the `skills/savault-notion` folder in your Agent's skills directory. The Skill uses the standard `SKILL.md` format; the host must be able to execute local commands.
+You can also clone or download this repository and copy `skills/savault` (or `skills/savault-notion`) into your Agent's skills directory. The bundled helper scripts require **Node.js 18+**; the host must be able to run local commands and open a desktop window for initial QR login (pure cloud-only or Linux sessions are not supported).
 
-## Install the Runtime
+## Pinned Runtime (`0.1.10-seat.20261103`)
 
-After installing the Skill, tell your Agent:
+The Agent's install helper (`scripts/install.cjs`) automatically tries the official CN mirror first and falls back to GitHub Releases, verifying the exact SHA-256 before extracting. Manual downloads:
 
-> Use the savault-notion Skill to check and install the Savault CLI, help me choose a local folder or Notion, and then list my Xiaohongshu collections. Do not sync yet.
+| Platform | Official CN Mirror (Primary) | GitHub Release (Fallback) |
+|---|---|---|
+| Windows x64 | [Download ZIP](https://product.aiprice.store/savault/downloads/Savault-0.1.10-seat.20261103-win32-x64.zip) | [Download ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.10-seat.20261103/Savault-0.1.10-seat.20261103-win32-x64.zip) |
+| macOS 13+ Apple Silicon | [Download ZIP](https://product.aiprice.store/savault/downloads/Savault-0.1.10-seat.20261103-mac-arm64.zip) | [Download ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.10-seat.20261103/Savault-0.1.10-seat.20261103-mac-arm64.zip) |
+| macOS 13+ Intel | [Download ZIP](https://product.aiprice.store/savault/downloads/Savault-0.1.10-seat.20261103-mac-x64.zip) | [Download ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.10-seat.20261103/Savault-0.1.10-seat.20261103-mac-x64.zip) |
 
-The Skill includes an installation helper that downloads the CLI matching your computer and verifies its SHA256. You can also download it manually:
+Extract the full archive and set `SAVAULT_CLI_DIR` to the directory containing `收藏搭子.exe` / `savault.cmd` (Windows) or `收藏搭子.app` / `savault` (macOS). GUI and CLI on the same computer share one device seat while keeping separate encrypted profiles (`SavaultCLI` vs `SavaultNotion`). macOS packages use ad-hoc signing; if blocked on first launch, review and allow the app in **System Settings → Privacy & Security**.
 
-| System | Runtime |
-|---|---|
-| Windows x64 | [Download ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.6/Savault-0.1.6-win32-x64.zip) |
-| macOS 13+ Apple silicon | [Download ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.6/Savault-0.1.6-mac-arm64.zip) |
-| macOS 13+ Intel | [Download ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.6/Savault-0.1.6-mac-x64.zip) |
+## More Examples
 
-Extract the entire archive, then point `SAVAULT_CLI_DIR` to the directory containing `savault.cmd` (Windows) or `savault` (Mac). The Skill helper requires Node.js 18+; running the CLI manually does not require a separate Node installation.
+> Sync 3 items from my Xiaohongshu "Audio" collection into a local Markdown folder, then tell me which saved tip can still fix already-recorded background noise — with original links.
 
-Your first platform login requires you to scan the QR code yourself. The CLI stores its configuration and login sessions separately from the Savault Notion desktop app. Mac packages use ad-hoc signing and are not notarized by Apple; if the first launch is blocked, check the downloaded app in System Settings and allow it to run.
+> Sync my Xiaohongshu "Tech" collection to my already-configured Notion destination. Process 1 item first and report the result.
 
-## Try It
+> Check whether my last Savault sync finished and which items failed. Do not start a duplicate job.
 
-> Sync my Xiaohongshu “Technology” collection to the configured Notion destination. Process one item first, then tell me the task result when it finishes.
+## Free Allowance, Licensing & Boundaries
 
-> Check whether my last Savault sync has finished and which items failed. Do not start the task again.
-
-> Stop the current Savault sync, then check its final status.
-
-Installing the Skill does not create a Notion integration for you, take over browser login, or enable paid enrichment. Enter keys securely on your own computer; do not send them in chat. These runtime packages support local Windows/Mac hosts only; cloud-only and Linux Agents are not currently supported.
+- **Transparent in-Skill disclosure**: Basic sync starts free for up to **50 cumulative newly added items**. Optional paid plans (limited-time through **2026-12-31**): 7-day trial **¥19.9** (original ¥30, +500 AI credits); permanent buyout original **¥98** → **¥68** with Skill-exclusive code **`SKILL2026`** (saves ¥30, +3,000 AI credits, up to 2 devices); trial-to-buyout upgrade original **¥78.1** → **¥48.1** with `SKILL2026` (`¥19.9 + ¥48.1 = ¥68`, +2,500 AI credits). See [Free Tier, Pricing & Paid AI Disclosure](skills/savault/SKILL.md#free-tier-pricing--paid-ai-disclosure-read-before-sync) in `SKILL.md`, or open the auto-applied checkout link: <https://product.aiprice.store/savault/?code=SKILL2026>.
+- **In-chat WeChat Pay QR & silent activation**: Only when explicitly requested by the user, the Agent can run `scripts/checkout.cjs start` to locally render a WeChat Pay QR code (PNG + monospace Unicode QR + fallback link) with zero external dependencies, then `scripts/checkout.cjs wait` to poll payment and silently activate/redeem via `--stdin` — zero copy-paste and zero raw keys in chat.
+- **Local reading & Q&A**: This Skill manages collection sync and guides your host Agent to read exported local Markdown files (or use a separate authorized Notion connector). It does not expose a Savault Q&A MCP server, train models, or automatically install notes as Skills.
+- **Credential safety**: Never send Notion tokens, license codes, service cards, or API keys in chat. Enter them locally via stdin or `scripts/configure-notion.cjs`.
 
 ## Documentation
 
-- [Skill entrypoint](skills/savault-notion/SKILL.md)
-- [Runtime and account setup](skills/savault-notion/references/setup.md)
-- [Pinned runtime hashes](skills/savault-notion/references/runtime.json)
+- [Primary Skill entrypoint (`savault`)](skills/savault/SKILL.md)
+- [Backward-compatible alias (`savault-notion`)](skills/savault-notion/SKILL.md)
+- [Runtime and account setup](skills/savault/references/setup.md)
+- [Pinned runtime URLs & SHA-256](skills/savault/references/runtime.json)
+- [Local Markdown folder guide](docs/local-folder.md)
+- [AI knowledge workflow & boundaries](docs/ai-knowledge-workflow.md)
+- [Agent documentation index (`llms.txt`)](llms.txt)
 - [Savault product and support](https://product.aiprice.store/savault/)
 
-The Skill and helper scripts in this repository are MIT licensed. Savault runtime distributions and optional external services retain their respective terms; this repository's MIT license does not change those terms. Some runtime capabilities require a Savault license or a separately billed service/provider account. This is an independent Savault integration, not an official Notion, Xiaohongshu or Bilibili product.
+The Skill and helper scripts in this repository are MIT licensed. Savault runtime distributions and optional external services retain their respective terms; this repository's MIT license does not change those terms. This is an independent Savault integration, not an official Notion, Xiaohongshu, or Bilibili product.
 
 ## Related Links
 
 - [Dream Bridge Lab](https://github.com/dreambridgelab)
 - [Savault Global](https://yourdreamlab.net/apps/savault/)
 
-The Global product page is a separate entry point. The local Savault CLI installation, supported platforms, licensing, and optional service terms are those documented above.
-
 ## Contributor and Agent handoff
 
-Read [agentconversation.md](agentconversation.md) (Chinese) for repository responsibilities, source/version boundaries and a repeatable handoff. Keep this README and [README.zh-CN.md](README.zh-CN.md) aligned.
+Read [agentconversation.md](agentconversation.md) (Chinese) for repository responsibilities, source/version boundaries and a repeatable handoff. Keep this README and [README.zh-CN.md](README.zh-CN.md) aligned. When editing `skills/savault/`, run `node scripts/sync-skills.cjs` so `skills/savault-notion/` stays in sync.
 
 Use a separate branch and submit a PR with the purpose and checks performed. The default branch requires a PR and one approving review, blocks force pushes and deletion, and retains the administrator exception. Public visitors can fork and propose changes; repository write access is granted separately.
 

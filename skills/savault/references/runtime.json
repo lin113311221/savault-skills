@@ -1,0 +1,38 @@
+{
+  "version": "0.1.10-seat.20261103",
+  "platforms": {
+    "win32-x64": {
+      "version": "0.1.10-seat.20261103",
+      "file": "Savault-0.1.10-seat.20261103-win32-x64.zip",
+      "directory": "收藏搭子-win32-x64",
+      "url": "https://product.aiprice.store/savault/downloads/Savault-0.1.10-seat.20261103-win32-x64.zip",
+      "urls": [
+        "https://product.aiprice.store/savault/downloads/Savault-0.1.10-seat.20261103-win32-x64.zip",
+        "https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.10-seat.20261103/Savault-0.1.10-seat.20261103-win32-x64.zip"
+      ],
+      "sha256": "eb7c836e19a3e815b411fd76b51c6b5426f8b171a1056c34025444d225f81145"
+    },
+    "darwin-arm64": {
+      "version": "0.1.10-seat.20261103",
+      "file": "Savault-0.1.10-seat.20261103-mac-arm64.zip",
+      "directory": "Savault-darwin-arm64",
+      "url": "https://product.aiprice.store/savault/downloads/Savault-0.1.10-seat.20261103-mac-arm64.zip",
+      "urls": [
+        "https://product.aiprice.store/savault/downloads/Savault-0.1.10-seat.20261103-mac-arm64.zip",
+        "https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.10-seat.20261103/Savault-0.1.10-seat.20261103-mac-arm64.zip"
+      ],
+      "sha256": "d5ebce55490705bab46f8ee4e53f6f6b5e5f98476cc36f4a7b7e9c574006636f"
+    },
+    "darwin-x64": {
+      "version": "0.1.10-seat.20261103",
+      "file": "Savault-0.1.10-seat.20261103-mac-x64.zip",
+      "directory": "Savault-darwin-x64",
+      "url": "https://product.aiprice.store/savault/downloads/Savault-0.1.10-seat.20261103-mac-x64.zip",
+      "urls": [
+        "https://product.aiprice.store/savault/downloads/Savault-0.1.10-seat.20261103-mac-x64.zip",
+        "https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.10-seat.20261103/Savault-0.1.10-seat.20261103-mac-x64.zip"
+      ],
+      "sha256": "08c992fee1455b4e251e6ca48605b15d4ec69f45f0b2dc315c9d547bb5bbc309"
+    }
+  }
+}

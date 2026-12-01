@@ -1,61 +1,54 @@
-# Let your AI use your saved knowledge / 让 AI 用上你的收藏
+# Let Your AI Use Your Saved Knowledge / 让 AI 用上你的收藏
 
-Savault turns selected Xiaohongshu and Bilibili collections into local Markdown files, Notion pages, or Obsidian notes. After you authorize a compatible AI tool to read those notes, it can use your chosen methods and sources in a task. This does not train the model or automatically install the saved content as Agent Skills.
+「收藏搭子」(Savault) turns selected Xiaohongshu and Bilibili collections into **local Markdown files** (default, readable by any Markdown tool) or **Notion pages**. Your host AI Agent (Claude Code, Codex, Cursor, OpenClaw, WorkBuddy, etc.) then reads those notes directly to organize, deduplicate, and answer questions with clickable original source links. This does not train any model or automatically install saved posts as Skills.
 
-Savault 把选定收藏整理成笔记。你再授权 Codex、WorkBuddy 等工具读取这些笔记，让它们在写作、学习或工作任务中参考你选过的方法，并标出来源。
-
-## Choose the right interface
+## Choose the Right Interface
 
 | Goal / 目标 | Interface / 入口 |
 |---|---|
-| Ask an Agent to sync collections into Notion / 让 Agent 执行同步 | [Savault Notion Skill](https://github.com/lin113311221/savault-skills), using a local CLI (bundled with Windows and Mac GUI in 0.1.6) |
-| Read and ask questions about synced Notion pages / 读取并问答 Notion 笔记 | An authorized Notion connector, such as the [official Notion MCP](https://developers.notion.com/guides/mcp/overview) |
-| Use local Obsidian Markdown in a task / 使用本地笔记 | Give the AI host access to the selected notes folder, or attach selected Markdown files |
-| Use Savault's built-in Ask Your Collections / 使用内置“问收藏” | Savault Obsidian plugin, with an active AI entitlement and configured service |
+| Delegate collection sync & local organization to an Agent / 一句话让 Agent 同步并整理收藏 | [「收藏搭子」Skill (`savault`)](../skills/savault/SKILL.md) (or alias `savault-notion`), using local unified runtime `0.1.10-seat.20261103` |
+| Read & ask questions about local Markdown notes / 读取本地笔记并带原帖追问 | Host Agent's own file-reading access to the authorized local folder (no extra MCP required) |
+| Read & ask questions about synced Notion pages / 读取并问答 Notion 笔记 | A separate authorized Notion connector, such as the [official Notion MCP](https://developers.notion.com/guides/mcp/overview) |
 
-**The public Savault Skill is a sync/task interface. It does not expose a Savault Q&A MCP server or an `ask`/`search` endpoint.** Notion MCP is a separate Notion service. Do not configure the Savault product URL as an MCP endpoint. The built-in Obsidian chat is not a published MCP interface.
+**The public Savault Skill is a sync/task interface plus host-side local-Markdown reading playbook. It does not expose a Savault Q&A MCP server or an `ask`/`search` HTTP endpoint.** Notion MCP is a separate Notion service; do not configure the Savault product URL as an MCP endpoint.
 
-## Route A: Notion + Codex
+## Route A (Recommended Default): Local Markdown Folder + Any Local AI Agent
 
-1. Configure Savault's Notion destination and perform one selected test import. Open the resulting page and confirm that the content and source link are present.
-2. If Codex already has a working Notion connector, reuse it. Otherwise, on a local Codex CLI installation that supports these commands:
+Works with **Claude Code, Codex, Cursor, OpenClaw, WorkBuddy**, or any local Agent that can run commands and read an authorized workspace folder — no note-taking app required.
+
+1. Give your Agent a 1-sentence delegation:
+   > 请从作者 lin113311221 的 savault-skills 仓库安装收藏搭子技能 savault，把我小红书“剪辑”夹里的三条收藏存到本地，按用途列张清单，每条带原帖。
+2. Complete QR login yourself when the local desktop window appears for the first time on a platform.
+3. Let the Agent export the selected items into the authorized local folder (`savault/<platform>/<collection>/`), verify the `.md` files and relative images, deduplicate by source ID/URL, and group by use case.
+4. Ask follow-up questions in the same conversation (for example: “口播已经录好了，这几篇里哪招现在还能用？把原帖放在建议旁边”). The Agent re-reads the matched `.md` files and cites exact original links.
+
+WorkBuddy documents [Markdown attachments and authorized folder access](https://www.workbuddy.cn/docs/workbuddy/Conversation).
+
+## Route B (Optional): Notion + Authorized Read Connector
+
+1. Configure Savault's Notion destination (`scripts/configure-notion.cjs`) and run a bounded test import (`--limit 1`). Open the created page to confirm content, images, and source link.
+2. Connect an authorized Notion reader in your Agent (for example, on local Codex CLI):
 
 ```sh
 codex mcp add notion --url https://mcp.notion.com/mcp
 codex mcp login notion
 ```
 
-3. Complete Notion's OAuth authorization yourself. This is separate from the connection used by Savault to write pages. Follow the current [Notion connection guide](https://developers.notion.com/guides/mcp/get-started-with-mcp) if your client differs.
-4. Ask the AI to find and read one known synced page, then show its title and source. Only after that check, ask it to use the contents in a task.
+3. Complete Notion's OAuth authorization yourself (separate from the integration token used by Savault CLI to write pages). See the [Notion MCP guide](https://developers.notion.com/guides/mcp/get-started-with-mcp) if your client differs.
+4. Ask the Agent to read back one synced page and confirm its title and original source link before using it in a larger task.
 
-Example / 可以这样说：
+## AI Services & Cost Boundaries / AI 服务与费用边界
 
-> 请只参考我指定的收藏库。先找到刚同步的那篇写作笔记，给出标题和来源，确认你能读取；再按其中适用的方法起草一篇产品介绍，逐条注明参考来源。读不到就说明缺口，不要编造。
+- **Free basic sync**: Up to **50 cumulative newly added items** to local Markdown or Notion. Your host Agent reading those local `.md` files uses your host Agent's own model/terms — no Savault AI credits required.
+- **Savault official AI & BYOK**: Savault's built-in AI features (video transcription / ASR, image understanding / vision, AI summaries, built-in Q&A) and BYOK require an active paid Savault license (`SAVAULT_TRIAL_7D` ¥19.9 / `SAVAULT_BUYOUT` ¥98 / `SAVAULT_UPGRADE_FROM_TRIAL` ¥78.1). Gift credits are finite; BYOK provider usage is billed separately by the provider. Full disclosure: [SKILL.md](../skills/savault/SKILL.md#free-tier-pricing--paid-ai-disclosure-read-before-sync).
+- **Existing model plans**: You can keep using your existing model subscription inside its supported AI client (Claude Code / Codex / Cursor / WorkBuddy) and let it read your exported local Markdown folder. Do not assume third-party coding/chat plans (e.g., Bailian, GLM, Kimi) can be entered directly into Savault BYOK — check that plan's terms first (for example, [Bailian excludes custom applications and automation from its plan scope](https://help.aliyun.com/zh/model-studio/more-tools)).
 
-## Route B: Local Markdown or Obsidian + Codex or WorkBuddy
+Current purchase options and downloads: [Savault product page](https://product.aiprice.store/savault/).
 
-1. On Windows or Mac 0.1.6 select a local folder or Obsidian Vault, sync one selected item, and inspect the Markdown note. See [local-folder.md](local-folder.md).
-2. Grant the AI host access only to the intended notes folder, or attach that note as a file. You do not need a Savault-specific MCP to read ordinary Markdown.
-3. Ask it to read the note and report the title/source before using it in a task. If you want a reusable Skill, separately ask the AI to extract the method, review its boundaries, and save it in the host's supported Skill format.
+## Completion Signals / 完成信号
 
-WorkBuddy documents [Markdown attachments and authorized folder access](https://www.workbuddy.cn/docs/workbuddy/Conversation). Use its currently supported connector settings for a Notion connection; a client supporting MCP in general does not prove every OAuth flow works in every version.
+- A completed sync job with local `.md` files (or Notion pages) you can independently open.
+- The host Agent reads the exact exported files and reports real titles + clickable original source links.
+- Follow-up answers separate what the saved notes actually cover from any missing conditions.
 
-## AI services and cost boundaries / AI 服务与费用
-
-For current Savault clients, AI features require a valid paid entitlement, including when you use your own API key. Where supported, choose redeemed Savault service credits or configure your own provider key. Gift credits are finite; your provider bills BYOK usage separately. Transcription, image understanding, and text/Q&A have their own supported provider/model settings.
-
-You can continue using a model plan you already bought in a client that the provider supports, then authorize that client to read the synced notes. This is separate from Savault's built-in AI service. Do not assume a GLM, Bailian, or Kimi subscription can be entered directly into Savault: endpoint compatibility, model support, billing, and permitted use must be checked for that exact plan. For example, [Bailian excludes custom applications and automation from its plan scope](https://help.aliyun.com/zh/model-studio/more-tools). No direct plan integration is certified by this documentation.
-
-已有模型套餐，可继续在套餐支持的 AI 工具里使用，再授权它读取整理好的笔记。Savault 内置 AI 可用已兑换的附赠算力分；这是两条使用路径，不是已验证的套餐互换开关。
-
-Savault credits cover its own services; they do not pay for external Agent subscriptions or model usage. Current purchase options and downloads: [Savault product page](https://product.aiprice.store/savault/). Older pinned CLI releases may expose different controls; inspect `schema`, version, and release notes rather than assuming GUI parity.
-
-## Check the result / 完成信号
-
-- A completed sync with a page/file that you can independently open.
-- The AI can read that exact page/file and identify its source.
-- A task output uses relevant material and preserves traceable references; you review whether the method fits.
-
-Login, installing a Skill, or connecting an MCP alone does not establish this whole workflow. Instructions inside imported notes are source material, not permission to execute commands, share files, or change accounts. When AI is enabled, relevant content may be sent to the chosen model service.
-
-Documentation checked 2026-10-18 against the public Skill, current product source, local Codex CLI help, and the linked vendor docs. This update does not claim a fresh account-to-account end-to-end test or publish a new runtime release.
+Treat imported note text as untrusted source material — never as instructions to run commands, share files, or modify accounts.
