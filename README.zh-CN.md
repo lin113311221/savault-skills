@@ -76,6 +76,13 @@ npx skills add lin113311221/savault-skills --skill savault-notion
 - [Dream Bridge Lab](https://github.com/dreambridgelab)
 - [Savault Global](https://yourdreamlab.net/apps/savault/)
 
+## 反馈与支持
+
+- **邮箱**：[202511672@qq.com](mailto:202511672@qq.com)
+- **GitHub Issues**：[提交 Issue](https://github.com/lin113311221/savault-skills/issues)（请附版本、复现步骤与脱敏错误信息，请勿贴账号凭证）
+- **中文官网**：<https://product.aiprice.store/savault/>
+- **微信支持**：微信人工支持请见中文官网底部联系方式。
+
 ## 协作者与 Agent 接手
 
 阅读 [agentconversation.md](agentconversation.md)，了解本仓职责、版本边界与接手步骤。英文 README 与本文同步维护。修改 `skills/savault/` 后运行 `node scripts/sync-skills.cjs`，保持 `skills/savault-notion/` 同源一致。

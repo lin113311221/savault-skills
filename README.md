@@ -76,6 +76,13 @@ The Skill and helper scripts in this repository are MIT licensed. Savault runtim
 - [Dream Bridge Lab](https://github.com/dreambridgelab)
 - [Savault Global](https://yourdreamlab.net/apps/savault/)
 
+## Support & Feedback
+
+- **Email**: [202511672@qq.com](mailto:202511672@qq.com)
+- **GitHub Issues**: [Open an issue](https://github.com/lin113311221/savault-skills/issues) (include version, reproduction steps, and redacted errors; never post credentials)
+- **Chinese Official Website**: <https://product.aiprice.store/savault/>
+- **WeChat Support**: For WeChat human support, see the contact section at the bottom of the Chinese website.
+
 ## Contributor and Agent handoff
 
 Read [agentconversation.md](agentconversation.md) (Chinese) for repository responsibilities, source/version boundaries and a repeatable handoff. Keep this README and [README.zh-CN.md](README.zh-CN.md) aligned. When editing `skills/savault/`, run `node scripts/sync-skills.cjs` so `skills/savault-notion/` stays in sync.
