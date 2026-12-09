@@ -16,12 +16,12 @@ node scripts/savault.cjs schema
 node scripts/savault.cjs status
 ```
 
-`scripts/install.cjs` pins unified runtime **`0.1.10-seat.20261103`** and tries download sources in order from `references/runtime.json`:
+`scripts/install.cjs` pins unified runtime **`0.1.12`** and tries download sources in order from `references/runtime.json`:
 
 1. Official CN mirror: `https://product.aiprice.store/savault/downloads/<file>`
-2. GitHub Release fallback: `https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.10-seat.20261103/<file>`
+2. GitHub Release fallback: `https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.12/<file>`
 
-Every downloaded archive is verified against the pinned SHA-256 in `references/runtime.json` before extraction (fail-closed; TLS verification is never disabled). Bad temporary downloads are deleted immediately. The runtime extracts into `%LOCALAPPDATA%/SavaultCLI/0.1.10-seat.20261103/收藏搭子-win32-x64` on Windows or `~/Applications/SavaultCLI/0.1.10-seat.20261103/Savault-darwin-<arch>` on macOS, and refuses to overwrite an existing destination. No PATH, system proxy, browser configuration, or GUI data is changed.
+Every downloaded archive is verified against the pinned SHA-256 in `references/runtime.json` before extraction (fail-closed; TLS verification is never disabled). Bad temporary downloads are deleted immediately. The runtime extracts into `%LOCALAPPDATA%/SavaultCLI/0.1.12/收藏搭子-win32-x64` on Windows or `~/Applications/SavaultCLI/0.1.12/Savault-darwin-<arch>` on macOS, and refuses to overwrite an existing destination. No PATH, system proxy, browser configuration, or GUI data is changed.
 
 For an existing manually downloaded package, set `SAVAULT_CLI_DIR` to the extracted directory containing `收藏搭子.exe` / `Savault.exe` and `savault.cmd` (Windows), or `收藏搭子.app` / `Savault.app` and `savault` (macOS). `node scripts/install.cjs --archive FILE --dir DIRECTORY` verifies the pinned SHA-256 and installs a local archive into a chosen directory; point `SAVAULT_CLI_DIR` to the returned `directory` afterward.
 

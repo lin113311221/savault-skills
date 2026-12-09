@@ -4,7 +4,7 @@
 
 - [Primary Skill (`savault`)](https://github.com/lin113311221/savault-skills/blob/main/skills/savault/SKILL.md)
 - [Backward-compatible alias (`savault-notion`)](https://github.com/lin113311221/savault-skills/blob/main/skills/savault-notion/SKILL.md)
-- [Pinned runtime URLs & SHA-256 (`0.1.10-seat.20261103`)](https://github.com/lin113311221/savault-skills/blob/main/skills/savault/references/runtime.json)
+- [Pinned runtime URLs & SHA-256 (`0.1.12`)](https://github.com/lin113311221/savault-skills/blob/main/skills/savault/references/runtime.json)
 - [Runtime and account setup](https://github.com/lin113311221/savault-skills/blob/main/skills/savault/references/setup.md)
 - [English README](https://github.com/lin113311221/savault-skills/blob/main/README.md)
 - [Chinese README](https://github.com/lin113311221/savault-skills/blob/main/README.zh-CN.md)
@@ -14,5 +14,5 @@
 
 Install primary skill: `npx skills add lin113311221/savault-skills --skill savault`
 Install backward-compatible alias: `npx skills add lin113311221/savault-skills --skill savault-notion`
-Pinned Windows / Mac unified runtime: `0.1.10-seat.20261103` (primary CN mirror: `https://product.aiprice.store/savault/downloads/`, fallback: GitHub Release `desktop-v0.1.10-seat.20261103`).
+Pinned Windows / Mac unified runtime: `0.1.12` (primary CN mirror: `https://product.aiprice.store/savault/downloads/`, fallback: GitHub Release `desktop-v0.1.12`).
 No Savault Q&A MCP server; host Agent reads exported local Markdown directly or uses a separate authorized Notion connector.

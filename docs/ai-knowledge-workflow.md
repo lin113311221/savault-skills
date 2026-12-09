@@ -6,7 +6,7 @@
 
 | Goal / 目标 | Interface / 入口 |
 |---|---|
-| Delegate collection sync & local organization to an Agent / 一句话让 Agent 同步并整理收藏 | [「收藏搭子」Skill (`savault`)](../skills/savault/SKILL.md) (or alias `savault-notion`), using local unified runtime `0.1.10-seat.20261103` |
+| Delegate collection sync & local organization to an Agent / 一句话让 Agent 同步并整理收藏 | [「收藏搭子」Skill (`savault`)](../skills/savault/SKILL.md) (or alias `savault-notion`), using local unified runtime `0.1.12` |
 | Read & ask questions about local Markdown notes / 读取本地笔记并带原帖追问 | Host Agent's own file-reading access to the authorized local folder (no extra MCP required) |
 | Read & ask questions about synced Notion pages / 读取并问答 Notion 笔记 | A separate authorized Notion connector, such as the [official Notion MCP](https://developers.notion.com/guides/mcp/overview) |
 

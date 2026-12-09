@@ -6,7 +6,7 @@
 
 - **主技能名**：`savault`（`skills/savault/`）
 - **兼容旧名**：`savault-notion`（`skills/savault-notion/`，与主技能同源构建，老用户无需改名）
-- **固定运行包**：Windows x64 / macOS 13+（Apple 芯片 / Intel）统一版 **`0.1.10-seat.20261103`** · [官网与下载](https://product.aiprice.store/savault/) · [本地文件夹说明](docs/local-folder.md)
+- **固定运行包**：Windows x64 / macOS 13+（Apple 芯片 / Intel）统一版 **`0.1.12`** · [官网与下载](https://product.aiprice.store/savault/) · [本地文件夹说明](docs/local-folder.md)
 
 在支持的本机 Windows 或 macOS 环境用 Node.js 18+ [安装 Skill](#安装-skill)。Skill 安装器固定使用 **0.1.10-seat.20261103**。[官网桌面下载](https://product.aiprice.store/savault/)当前另行提供 **0.1.12**。
 
@@ -37,15 +37,15 @@ npx skills add lin113311221/savault-skills --skill savault-notion
 
 也可以下载本仓库，将 `skills/savault`（或 `skills/savault-notion`）放入你使用的 Agent 技能目录。仓内辅助脚本需要 **Node.js 18+**；宿主需能执行本机命令并在首次登录时弹出桌面窗口（纯云端对话或 Linux 环境暂不支持）。
 
-## 固定运行包（`0.1.10-seat.20261103`）
+## 固定运行包（`0.1.12`）
 
 技能自带的 `scripts/install.cjs` 会优先从官网国内源下载，不可用时自动尝试 GitHub Release，并严格核对 SHA-256 后解包。如需手动下载：
 
 | 系统 | 官网国内源（主源） | GitHub Release（备用） |
 |---|---|---|
-| Windows x64 | [下载 ZIP](https://product.aiprice.store/savault/downloads/Savault-0.1.10-seat.20261103-win32-x64.zip) | [下载 ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.10-seat.20261103/Savault-0.1.10-seat.20261103-win32-x64.zip) |
-| macOS 13+ Apple 芯片 | [下载 ZIP](https://product.aiprice.store/savault/downloads/Savault-0.1.10-seat.20261103-mac-arm64.zip) | [下载 ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.10-seat.20261103/Savault-0.1.10-seat.20261103-mac-arm64.zip) |
-| macOS 13+ Intel | [下载 ZIP](https://product.aiprice.store/savault/downloads/Savault-0.1.10-seat.20261103-mac-x64.zip) | [下载 ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.10-seat.20261103/Savault-0.1.10-seat.20261103-mac-x64.zip) |
+| Windows x64 | [下载 ZIP](https://product.aiprice.store/savault/downloads/Savault-0.1.12-win32-x64.zip) | [下载 ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.12/Savault-0.1.12-win32-x64.zip) |
+| macOS 13+ Apple 芯片 | [下载 ZIP](https://product.aiprice.store/savault/downloads/Savault-0.1.12-mac-arm64.zip) | [下载 ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.12/Savault-0.1.12-mac-arm64.zip) |
+| macOS 13+ Intel | [下载 ZIP](https://product.aiprice.store/savault/downloads/Savault-0.1.12-mac-x64.zip) | [下载 ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.12/Savault-0.1.12-mac-x64.zip) |
 
 完整解压后，将 `SAVAULT_CLI_DIR` 指向包含 `收藏搭子.exe` / `savault.cmd`（Windows）或 `收藏搭子.app` / `savault`（Mac）的目录。同机 GUI 与 CLI 共用 1 台设备席位，登录会话和配置分开保存（`SavaultCLI` 与 `SavaultNotion`）。Mac 包采用 ad-hoc 签名，首次若被系统拦截，请在 **系统设置 → 隐私与安全性** 中核对放行。
 

@@ -1,15 +1,15 @@
 ---
 name: savault
-description: 「收藏搭子」Skill (Savault): Let your local AI Agent sync selected Xiaohongshu or Bilibili collections to a local Markdown folder (default, no note-taking app required) or Notion, then read the exported files directly to organize, deduplicate, and answer questions with original source links. Windows x64 and macOS 13+ unified runtime 0.1.10-seat.20261103. 支持一句话委托本机 AI 助手整理小红书/B站收藏到本地 Markdown 文件夹（默认，无需笔记软件）或 Notion，并直接读回笔记带原帖出处回答问题。
+description: 「收藏搭子」Skill (Savault): Let your local AI Agent sync selected Xiaohongshu or Bilibili collections to a local Markdown folder (default, no note-taking app required) or Notion, then read the exported files directly to organize, deduplicate, and answer questions with original source links. Windows x64 and macOS 13+ unified runtime 0.1.12. 支持一句话委托本机 AI 助手整理小红书/B站收藏到本地 Markdown 文件夹（默认，无需笔记软件）或 Notion，并直接读回笔记带原帖出处回答问题。
 license: MIT
 metadata:
   author: Dreambridge Creation
-  version: "0.1.10-seat.20261103"
+  version: "0.1.12"
 ---
 
 # 「收藏搭子」Skill (Savault)
 
-Let the user delegate collection organization in one sentence: the host Agent checks/installs the local Savault runtime (`0.1.10-seat.20261103`), prompts the user to scan QR only on first platform login, exports selected Xiaohongshu or Bilibili collections to a **local Markdown folder** (default — zero note-taking app required, readable by any Markdown tool) or **Notion**, and then uses the host Agent's own file-reading capabilities to group, deduplicate, and answer follow-up questions with original source links.
+Let the user delegate collection organization in one sentence: the host Agent checks/installs the local Savault runtime (`0.1.12`), prompts the user to scan QR only on first platform login, exports selected Xiaohongshu or Bilibili collections to a **local Markdown folder** (default — zero note-taking app required, readable by any Markdown tool) or **Notion**, and then uses the host Agent's own file-reading capabilities to group, deduplicate, and answer follow-up questions with original source links.
 
 Supported hosts: **Windows x64** and **macOS 13+ (Apple Silicon / Intel)** with a local graphical desktop (required for first-time QR login) and **Node.js 18+** for the bundled helper scripts. Pure cloud-only or Linux sessions cannot open the local login window.
 

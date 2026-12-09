@@ -6,7 +6,7 @@ Tell your local AI Agent in one sentence to organize your Xiaohongshu or Bilibil
 
 - **Primary Skill**: `savault` (`skills/savault/`)
 - **Backward-compatible alias**: `savault-notion` (`skills/savault-notion/`, generated from the same source)
-- **Pinned runtime**: Windows x64 & macOS 13+ (Apple Silicon / Intel) unified **`0.1.10-seat.20261103`** · [Official product & downloads](https://product.aiprice.store/savault/) · [Local folder guide](docs/local-folder.md)
+- **Pinned runtime**: Windows x64 & macOS 13+ (Apple Silicon / Intel) unified **`0.1.12`** · [Official product & downloads](https://product.aiprice.store/savault/) · [Local folder guide](docs/local-folder.md)
 
 [Install the Skill](#install-the-skill) with Node.js 18+ on a supported local Windows or macOS computer. The Skill installer pins runtime **0.1.10-seat.20261103**. The [desktop download page](https://product.aiprice.store/savault/) currently offers **0.1.12** as a separate download.
 
@@ -37,15 +37,15 @@ npx skills add lin113311221/savault-skills --skill savault-notion
 
 You can also clone or download this repository and copy `skills/savault` (or `skills/savault-notion`) into your Agent's skills directory. The bundled helper scripts require **Node.js 18+**; the host must be able to run local commands and open a desktop window for initial QR login (pure cloud-only or Linux sessions are not supported).
 
-## Pinned Runtime (`0.1.10-seat.20261103`)
+## Pinned Runtime (`0.1.12`)
 
 The Agent's install helper (`scripts/install.cjs`) automatically tries the official CN mirror first and falls back to GitHub Releases, verifying the exact SHA-256 before extracting. Manual downloads:
 
 | Platform | Official CN Mirror (Primary) | GitHub Release (Fallback) |
 |---|---|---|
-| Windows x64 | [Download ZIP](https://product.aiprice.store/savault/downloads/Savault-0.1.10-seat.20261103-win32-x64.zip) | [Download ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.10-seat.20261103/Savault-0.1.10-seat.20261103-win32-x64.zip) |
-| macOS 13+ Apple Silicon | [Download ZIP](https://product.aiprice.store/savault/downloads/Savault-0.1.10-seat.20261103-mac-arm64.zip) | [Download ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.10-seat.20261103/Savault-0.1.10-seat.20261103-mac-arm64.zip) |
-| macOS 13+ Intel | [Download ZIP](https://product.aiprice.store/savault/downloads/Savault-0.1.10-seat.20261103-mac-x64.zip) | [Download ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.10-seat.20261103/Savault-0.1.10-seat.20261103-mac-x64.zip) |
+| Windows x64 | [Download ZIP](https://product.aiprice.store/savault/downloads/Savault-0.1.12-win32-x64.zip) | [Download ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.12/Savault-0.1.12-win32-x64.zip) |
+| macOS 13+ Apple Silicon | [Download ZIP](https://product.aiprice.store/savault/downloads/Savault-0.1.12-mac-arm64.zip) | [Download ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.12/Savault-0.1.12-mac-arm64.zip) |
+| macOS 13+ Intel | [Download ZIP](https://product.aiprice.store/savault/downloads/Savault-0.1.12-mac-x64.zip) | [Download ZIP](https://github.com/lin113311221/savault-skills/releases/download/desktop-v0.1.12/Savault-0.1.12-mac-x64.zip) |
 
 Extract the full archive and set `SAVAULT_CLI_DIR` to the directory containing `收藏搭子.exe` / `savault.cmd` (Windows) or `收藏搭子.app` / `savault` (macOS). GUI and CLI on the same computer share one device seat while keeping separate encrypted profiles (`SavaultCLI` vs `SavaultNotion`). macOS packages use ad-hoc signing; if blocked on first launch, review and allow the app in **System Settings → Privacy & Security**.
 

@@ -1,6 +1,6 @@
 # Local Markdown Folder & Notion / 本地 Markdown 文件夹与 Notion
 
-- **Pinned unified runtime**: `0.1.10-seat.20261103` ([Official product & downloads](https://product.aiprice.store/savault/) · [Pinned SHA-256 manifest](../skills/savault/references/runtime.json))
+- **Pinned unified runtime**: `0.1.12` ([Official product & downloads](https://product.aiprice.store/savault/) · [Pinned SHA-256 manifest](../skills/savault/references/runtime.json))
 - **Default destination**: Local Markdown folder — **no note-taking app required**. Any standard Markdown editor, reader, or local AI Agent can read the exported files directly.
 
 Every Windows or Mac package includes both GUI and CLI. Extract the entire archive and keep the app and launcher together:
