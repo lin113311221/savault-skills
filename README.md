@@ -8,6 +8,12 @@ Tell your local AI Agent in one sentence to organize your Xiaohongshu or Bilibil
 - **Backward-compatible alias**: `savault-notion` (`skills/savault-notion/`, generated from the same source)
 - **Pinned runtime**: Windows x64 & macOS 13+ (Apple Silicon / Intel) unified **`0.1.10-seat.20261103`** · [Official product & downloads](https://product.aiprice.store/savault/) · [Local folder guide](docs/local-folder.md)
 
+[Install the Skill](#install-the-skill) with Node.js 18+ on a supported local Windows or macOS computer. The Skill installer pins runtime **0.1.10-seat.20261103**. The [desktop download page](https://product.aiprice.store/savault/) currently offers **0.1.12** as a separate download.
+
+![Three items saved in a local run of the Savault 0.1.12 desktop app](docs/desktop-v0.1.12-sync.png)
+
+Desktop 0.1.12, after a three-item sync to a local Markdown folder. Open the folder or follow the original source from each result.
+
 ## One-Sentence Delegation (Copy to Your AI Agent)
 
 Paste this into **Claude Code, Codex, Cursor, OpenClaw, or WorkBuddy** on a local Windows or macOS machine:

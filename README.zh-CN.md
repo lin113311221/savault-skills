@@ -8,6 +8,12 @@
 - **兼容旧名**：`savault-notion`（`skills/savault-notion/`，与主技能同源构建，老用户无需改名）
 - **固定运行包**：Windows x64 / macOS 13+（Apple 芯片 / Intel）统一版 **`0.1.10-seat.20261103`** · [官网与下载](https://product.aiprice.store/savault/) · [本地文件夹说明](docs/local-folder.md)
 
+在支持的本机 Windows 或 macOS 环境用 Node.js 18+ [安装 Skill](#安装-skill)。Skill 安装器固定使用 **0.1.10-seat.20261103**。[官网桌面下载](https://product.aiprice.store/savault/)当前另行提供 **0.1.12**。
+
+![收藏搭子 0.1.12 桌面端将三条收藏同步到本地文件夹](docs/desktop-v0.1.12-sync.png)
+
+图为桌面版 0.1.12 的一次实际同步。可从结果中打开本地文件夹，也可回到每条收藏的原文。
+
 ## 一句话委托给你的 AI 助手（直接复制）
 
 在装有本机 AI 助手（**Claude Code、Codex、Cursor、OpenClaw 或 WorkBuddy**）的 Windows / Mac 电脑上，直接发送：
