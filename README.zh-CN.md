@@ -8,11 +8,11 @@
 - **兼容旧名**：`savault-notion`（`skills/savault-notion/`，与主技能同源构建，老用户无需改名）
 - **固定运行包**：Windows x64 / macOS 13+（Apple 芯片 / Intel）统一版 **`0.1.12`** · [官网与下载](https://product.aiprice.store/savault/) · [本地文件夹说明](docs/local-folder.md)
 
-在支持的本机 Windows 或 macOS 环境用 Node.js 18+ [安装 Skill](#安装-skill)。Skill 安装器固定使用 **0.1.10-seat.20261103**。[官网桌面下载](https://product.aiprice.store/savault/)当前另行提供 **0.1.12**。
+在支持的本机 Windows 或 macOS 环境用 Node.js 18+ [安装 Skill](#安装-skill)。Skill 安装器（`scripts/install.cjs`）、[GitHub Release `desktop-v0.1.12`](https://github.com/lin113311221/savault-skills/releases/tag/desktop-v0.1.12) 与[官网下载](https://product.aiprice.store/savault/)现已全部统一为 **`0.1.12`**（免费 50 条基础同步 + 手机号登录送 10 次满血 AI 体验）。
 
-![收藏搭子 0.1.12 桌面端将三条收藏同步到本地文件夹](docs/desktop-v0.1.12-sync.png)
+![收藏搭子 v0.1.12 8 秒真机演示：选本地 Markdown/Obsidian 文件夹、同步小红书/B站收藏、导出带原链笔记与 AI 问收藏](docs/savault-demo-8s.gif)
 
-图为桌面版 0.1.12 的一次实际同步。可从结果中打开本地文件夹，也可回到每条收藏的原文。
+8 秒真机实拍工作流（`0.1.12`）：选定本地 Markdown / Obsidian 文件夹（或 Notion）→ 勾选小红书 / B 站收藏夹同步 → 落盘标准 `.md` 笔记与本地配图 → 直接用 Claude Code / Cursor / Codex 或内置「问收藏」带原链检索问答。
 
 ## 一句话委托给你的 AI 助手（直接复制）
 

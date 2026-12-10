@@ -8,11 +8,11 @@ Tell your local AI Agent in one sentence to organize your Xiaohongshu or Bilibil
 - **Backward-compatible alias**: `savault-notion` (`skills/savault-notion/`, generated from the same source)
 - **Pinned runtime**: Windows x64 & macOS 13+ (Apple Silicon / Intel) unified **`0.1.12`** · [Official product & downloads](https://product.aiprice.store/savault/) · [Local folder guide](docs/local-folder.md)
 
-[Install the Skill](#install-the-skill) with Node.js 18+ on a supported local Windows or macOS computer. The Skill installer pins runtime **0.1.10-seat.20261103**. The [desktop download page](https://product.aiprice.store/savault/) currently offers **0.1.12** as a separate download.
+[Install the Skill](#install-the-skill) with Node.js 18+ on a supported local Windows or macOS computer. Both the Skill installer (`scripts/install.cjs`) and [GitHub Release `desktop-v0.1.12`](https://github.com/lin113311221/savault-skills/releases/tag/desktop-v0.1.12) now ship unified **`0.1.12`** (50 free basic syncs + phone login grants 10 full AI experience runs).
 
-![Three items saved in a local run of the Savault 0.1.12 desktop app](docs/desktop-v0.1.12-sync.png)
+![Savault v0.1.12 8-second real workflow: local Markdown destination, Xiaohongshu/Bilibili collection sync, exported notes with source links, and AI search](docs/savault-demo-8s.gif)
 
-Desktop 0.1.12, after a three-item sync to a local Markdown folder. Open the folder or follow the original source from each result.
+8-second real Savault `0.1.12` workflow: pick a local Markdown / Obsidian folder (or Notion) → sync selected Xiaohongshu / Bilibili collections → keep plain `.md` files with local assets & source links → ask with Claude Code, Cursor, Codex, or built-in AI.
 
 ## One-Sentence Delegation (Copy to Your AI Agent)
 
